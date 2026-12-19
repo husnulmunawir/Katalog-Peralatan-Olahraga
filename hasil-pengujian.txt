@@ -1,0 +1,37 @@
+[1] Registrasi berhasil => STATUS 201
+    BODY: {"message":"Registrasi berhasil.","user":{"name":"Husnul Munawir","email":"husnul@example.com","updated_at":"2026-12-19T03:02:45.000000Z","created_at":"2026-12-19T03:02:45.000000Z","id":2},"token":"<REDACTED_TOKEN>"}
+[2] Registrasi email duplikat => STATUS 422
+    BODY: {"message":"The email has already been taken.","errors":{"email":["The email has already been taken."]}}
+[3] Login berhasil => STATUS 200
+    BODY: {"message":"Login berhasil.","user":{"id":2,"name":"Husnul Munawir","email":"husnul@example.com","email_verified_at":null,"created_at":"2026-12-19T03:02:45.000000Z","updated_at":"2026-12-19T03:02:45.000000Z"},"token":"<REDACTED_TOKEN>"}
+[4] Login dengan password salah => STATUS 401
+    BODY: {"message":"Email atau password salah."}
+[5] Menampilkan seluruh data => STATUS 200
+    BODY: {"data":[{"id":1,"name":"Bola Sepak","sport_type":"Football","stock":15,"created_at":"2026-12-19T03:02:38.000000Z","updated_at":"2026-12-19T03:02:38.000000Z"},{"id":2,"name":"Raket Badminton","sport_type":"Badminton","stock":20,"created_at":"2026-12-19T03:02:38.000000Z","updated_at":"2026-12-19T03:0...
+[6] Menampilkan detail data => STATUS 200
+    BODY: {"data":{"id":1,"name":"Bola Sepak","sport_type":"Football","stock":15,"created_at":"2026-12-19T03:02:38.000000Z","updated_at":"2026-12-19T03:02:38.000000Z"}}
+[7] Menambahkan data tanpa token => STATUS 401
+    BODY: {"message":"Unauthenticated."}
+[8] Menambahkan data dengan token => STATUS 201
+    BODY: {"data":{"id":6,"name":"Skipping Rope","sport_type":"Fitness","stock":25,"created_at":"2026-12-19T03:02:49.000000Z","updated_at":"2026-12-19T03:02:49.000000Z"}}
+[9] Menambahkan data tidak valid dengan token => STATUS 422
+    BODY: {"message":"The name field is required. (and 1 more error)","errors":{"name":["The name field is required."],"stock":["The stock field must be at least 0."]}}
+[10] Memperbarui seluruh data dengan token (PUT) => STATUS 200
+    BODY: {"data":{"id":6,"name":"Skipping Rope Pro","sport_type":"Fitness","stock":30,"created_at":"2026-12-19T03:02:49.000000Z","updated_at":"2026-12-19T03:02:50.000000Z"}}
+[11] Memperbarui sebagian data dengan token (PATCH) => STATUS 200
+    BODY: {"data":{"id":6,"name":"Skipping Rope Pro","sport_type":"Fitness","stock":35,"created_at":"2026-12-19T03:02:49.000000Z","updated_at":"2026-12-19T03:02:50.000000Z"}}
+[12] Mengakses ID yang tidak tersedia => STATUS 404
+    BODY: {"message":"SportEquipment tidak ditemukan."}
+[13] Menghapus data dengan token => STATUS 204
+    BODY: 
+[14] Mengakses data yang telah dihapus => STATUS 404
+    BODY: {"message":"SportEquipment tidak ditemukan."}
+[15] Mengakses profile dengan token valid => STATUS 200
+    BODY: {"user":{"id":2,"name":"Husnul Munawir","email":"husnul@example.com","email_verified_at":null,"created_at":"2026-12-19T03:02:45.000000Z","updated_at":"2026-12-19T03:02:45.000000Z"}}
+[16] Mengakses profile dengan token palsu => STATUS 401
+    BODY: {"message":"Unauthenticated."}
+[17] Logout => STATUS 200
+    BODY: {"message":"Logout berhasil."}
+[18] Mengakses profile menggunakan token setelah logout => STATUS 401
+    BODY: {"message":"Unauthenticated."}
+==== DONE ====
